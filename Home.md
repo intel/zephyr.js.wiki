@@ -10,3 +10,6 @@ Zephyr.js is built on the [Zephyr Project](http://www.zephyrproject.org) RTOS an
 
 ## JS API Documentation
 The [API Documentation](https://github.com/01org/zephyr.js/blob/master/docs/API.md) is part of the source tree.
+
+## Troubleshooting
+The [[Troubleshooting]] page covers problems you might run into.
