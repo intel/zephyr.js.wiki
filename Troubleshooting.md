@@ -31,6 +31,8 @@ Note: when you use this command, you need to be ready to press the Arduino 101's
   LD      src/built-in.o
   AR      libzephyr.a
   LINK    zephyr.lnk
+  SIDT    staticIdt.o
+  LINK    zephyr.elf
   BIN     zephyr.bin
 ```
 
