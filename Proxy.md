@@ -42,3 +42,5 @@ Host *.github.com github.com
 ```
 
 (This assumes you have a SOCKS5 proxy on default port 1080.)
+
+Now, you should be ready to go, unless your situation is even worse than mine.
