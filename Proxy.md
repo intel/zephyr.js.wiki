@@ -26,7 +26,7 @@ $ source ~/.bashrc
 Add this line to your `/etc/sudoers` file (you can use `$ sudo visudo` to edit the file without permissions difficulties):
 
 ```bash
-Defaults        env_keep = "http_proxy https_proxy ftp_proxy socks_proxy no_proxy"
+Defaults    env_keep = "http_proxy https_proxy ftp_proxy socks_proxy no_proxy"
 ```
 
 This will mean that when you do sudo commands, those variables will still be set from your normal user environment, so sudo will inherit your proxy settings and things like `sudo apt-get update` will work.
