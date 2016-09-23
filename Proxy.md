@@ -1,0 +1,35 @@
+If you're unfortunate enough to work behind a proxy, here are my tips for getting things working well enough to work with Zephyr.js.
+
+These instructions are based on Ubuntu 16.04.
+
+## Set up system proxy
+
+Hit the Windows key, type 'proxy', and select the 'Network' settings item that comes up. Click on the "Network proxy" item on the left. Then enter your proxy settings with either the Automatic or Manual method depending on your environment.
+
+## Set up command line proxy
+
+Add these lines to your ~./bashrc:
+```bash
+export http_proxy="http://<proxy.example.com>:<port>/"
+export https_proxy="https:<proxy.example.com>:<port>/"
+export ftp_proxy="http://<proxy.example.com>:<port>/"
+export socks_proxy="http://<proxy.example.com>:<port>/"
+export no_proxy="localhost,<example.com>,<.example.com>"
+```
+
+Then source your bashrc again:
+```bash
+$ source ~/.bashrc
+```
+
+## Set up ssh config
+Create or update the file ~/.ssh/config with a section like this:
+
+```bash
+
+Host *.github.com github.com
+        Protocol 2
+        ProxyCommand nc -x<proxy.example.com> -X5 %h %p
+```
+
+(This assumes you have a SOCKS5 proxy on default port 1080.)
