@@ -16,9 +16,11 @@ Once you can reproduce it like this, try to shrink down the amount of code that'
 
 When it's the Zephyr heap that's running out instead, I've just added a feature to trace the malloc/free calls that Zephyr.js makes. We've wrapped all these calls with zjs_malloc and zjs_free, and now if you set TRACE=y when building, these will be redefined to also print messages like this:
 
-`zjs_add_callback:99: allocating 20 bytes (0xa800dc28)`
+```
+zjs_add_callback:99: allocating 20 bytes (0xa800dc28)
 ...
-`zjs_remove_callback:136: allocating 20 bytes (0xa800dc28)`
+zjs_remove_callback:136: allocating 20 bytes (0xa800dc28)
+```
 
 You can manually review the output and hopefully discover the problem. Here's how you use it:
 
