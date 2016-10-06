@@ -1,4 +1,4 @@
-If you're unfortunate enough to work behind a proxy, here are my tips for getting things working well enough to work with Zephyr.js.
+If you're unfortunate enough to work behind a proxy, here are my tips for getting things working well enough to work with ZJS.
 
 These instructions are based on Ubuntu 16.04.
 
