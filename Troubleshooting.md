@@ -1,4 +1,4 @@
-# Zephyr.js Troubleshooting
+# ZJS Troubleshooting
 
 As we start to get some content here, we can break subsections out into their own pages and have a table of contents here, but for the moment, this will suffice.
 
