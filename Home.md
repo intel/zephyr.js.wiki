@@ -2,6 +2,9 @@
 
 The JavaScript* Runtime for Zephyr* OS (ZJS) provides a JS API and build environment to easily create IoT applications for small devices.
 
+## Releases
+See [[Release Notes]] for the latest 0.1 release and general information about our release plans.
+
 ## Hardware Support
 The project has primarily been developed with the [Arduino 101](http://store-usa.arduino.cc/products/abx00005) in mind, but we have begun to integrate support for FRDM-K64F and will expand to cover other boards.
 
