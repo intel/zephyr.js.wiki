@@ -16,7 +16,7 @@ Then in another terminal, from the ZJS root directory, start gdb and connect to 
 $ make gdb
 ```
 
-Now in this second terminal you are read to use gdb as usual with commands like `b main`, `c`, `Ctrl-C`, `n`, etc.
+Now in this second terminal you are read to use gdb as usual with commands like `b main`, `c`, `Ctrl-C`, `bt`, `n`, etc.
 
 These are just shortcuts to the `make debugserver` target in Zephyr and running gdb locally with a target command to connect to the server. For more details, read [Debugging on Arduino 101](https://wiki.zephyrproject.org/view/Arduino_101#Debugging_on_Arduino_101).
 
