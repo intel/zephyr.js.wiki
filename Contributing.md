@@ -63,7 +63,7 @@ Each commit should have a one-line summary followed by a blank line, followed by
 Once you have your local topic branch the way you want it, push it up to your fork:
 
 ```bash
-# git push origin my-branch-name
+$ git push origin my-branch-name
 ```
 
 Then you can visit your fork's home page on GitHub (e.g. https://github.com/yourid/zephyr.js) and you should see your new branch with a "Compare and pull request" button. If you're ready, click that to submit the pull request.
