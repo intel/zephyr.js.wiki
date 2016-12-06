@@ -20,5 +20,8 @@ The [[Debugging]] page explains tips and tricks for debugging with ZJS.
 ## Troubleshooting
 The [[Troubleshooting]] page covers problems you might run into.
 
+## Contributing
+The [[Contributing]] page offers tips on how to work with us to submit code.
+
 ---
 *Other names and brands may be claimed as the property of others.
