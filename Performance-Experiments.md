@@ -1,4 +1,4 @@
-I wanted to capture data from some experiments I ran to understand the overhead of our JS environment better. These tests were all on Arduino 101 which runs at 32MHz with 100Hz kernel ticks.
+I wanted to capture data from some experiments I ran to understand the overhead of our JS environment better. These tests were all on Arduino 101 which runs at 32MHz.
 
 ### Overhead of calling a native C API
 Calling a native C API bound as a JS external function, which simply increments a counter in C, and returning 0 (which happens to be the jerry_value_t for the number 0), averaged 2036 clock cycles, or about 64 microseconds.
