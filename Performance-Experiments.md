@@ -33,7 +33,7 @@ i += 2;
 This bumped me up to about 3604 cycles average. So the addition operation seemed to add about 1564 cycles.
 
 ### Overhead of calling a JS callback
-A slightly different case is calling a JS callback from C. I recorded the just before calling the callback. Then the callback calls into a minimal C API which records the time again. I print the elapsed time, and that came out to about 2400 cycles. I didn't do this as rigorously, averaging over 100 calls or anything, but checked a number of them and it seems pretty consistently around 2400 cycles.
+A slightly different case is calling a JS callback from C. I recorded the time just before calling the callback. Then the callback calls into a minimal C API which records the time again. I print the elapsed time, and that came out to about 2400 cycles. I didn't do this as rigorously, averaging over 100 calls or anything, but checked a number of them and it seems pretty consistently around 2400 cycles.
 
 ### Overhead of serial console print
 Then I measured the time to print to the serial console from C with ZJS_PRINT.
