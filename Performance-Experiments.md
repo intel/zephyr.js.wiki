@@ -54,5 +54,13 @@ On the other hand, printing to the serial console is very slow - taking over 300
 
 We also need to be especially careful not to put prints in performance-critical places, even in debugging. One technique to avoid it is to record an error flag and then display it later when we have time. I've already done this once with zjs_ringbuf_error_count in zjs_callbacks.c.
 
+### Future Experiments
+Some more experiments we could run might give us an idea of the overhead of marshalling data between JS and C, such as passing arguments of different types to a JS callback, or to a C API.
+
+If you think of other experiments that could be run, or data you'd like to have along these lines, feel free to edit this section or email me.
+
+***Suggested future work:***
+* Overhead of passing data of different types between JS and C
+
 Geoff Gustafson
 March 8, 2017
