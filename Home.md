@@ -15,10 +15,10 @@ ZJS is built on the [Zephyr Project](http://www.zephyrproject.org) RTOS and [Jer
 The [API Documentation](https://github.com/01org/zephyr.js/blob/master/docs/API.md) is part of the source tree.
 
 ## Debugging
-The [[Debugging]] page explains tips and tricks for debugging with ZJS.
+The [[Debugging]] page explains tips and tricks for debugging with ZJS. This means how to figure out what's wrong with your JavaScript code.
 
 ## Troubleshooting
-The [[Troubleshooting]] page covers problems you might run into.
+The [[Troubleshooting]] page covers problems you might run into. This means how to figure out what's wrong with our code. :) The [[Performance Experiments]] page tries to give empirical information to aid intuition about the performance of our runtime.
 
 ## Contributing
 The [[Contributing]] page offers tips on how to work with us to submit code.
