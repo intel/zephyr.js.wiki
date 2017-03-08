@@ -38,12 +38,12 @@ A slightly different case is calling a JS callback from C. I recorded the time j
 ### Overhead of serial console print
 Then I measured the time to print to the serial console from C with ZJS_PRINT.
 
-Printing an empty string: ~117 cycles
-Printing just a newline: ~9600 cycles
-Printing 20 characters (including a newline): ~69,000 cycles
-Printing 40 characters (including a newline): ~132,000 cycles
-Printing 60 characters (including a newline): ~194,000 cycles
-Printing 80 characters (including a newline): ~258,000 cycles
+* Printing an empty string: ~117 cycles
+* Printing just a newline: ~9600 cycles
+* Printing 20 characters (including a newline): ~69,000 cycles
+* Printing 40 characters (including a newline): ~132,000 cycles
+* Printing 60 characters (including a newline): ~194,000 cycles
+* Printing 80 characters (including a newline): ~258,000 cycles
 
 So, printing takes about 3130 clocks per character plus 9600 cycles for a newline.
 
@@ -62,5 +62,5 @@ If you think of other experiments that could be run, or data you'd like to have 
 ***Suggested future work:***
 * Overhead of passing data of different types between JS and C
 
-Geoff Gustafson
+Geoff Gustafson  
 March 8, 2017
