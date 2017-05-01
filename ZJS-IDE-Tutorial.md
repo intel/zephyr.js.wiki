@@ -13,6 +13,7 @@ https://github.com/01org/zephyr.js/releases/tag/v0.3
 Once you have the images, plug in your Ardunino 101.  Then use the following commands to flash the images to your board.  Note: you need to press the 'MASTER RESET' button on the Arduino 101 before calling these commands.  You will have a roughly 5 second window where the board will allow you to write to it. If you get an error from dfu-util saying it can’t find a device to flash, press the reset button and try calling dfu-util again.
 
 `$ dfu-util -a x86_app -D zjs-0.3-ide-prebuilt-arduino101-x86.bin`
+
 `$ dfu-util -a sensor_core -D zjs-0.3-ide-prebuilt-arduino101-arc.bin`
 
 If you prefer to build your own binaries and try out the latest and greatest, you'll find all the information on how to do that here: 
