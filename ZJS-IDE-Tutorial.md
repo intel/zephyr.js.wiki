@@ -6,9 +6,14 @@ The ZJS development environment uses your host computer, the Arduino 101 board, 
 
 The Arduino 101 board needs to be initially prepared for use with the ZJS environment.  While you can download the source code and build these images on your own, we’ve also packaged them up as pre-built files ready to download and flash onto the board.
 
+
 There are two images needed for separate processors on the board.  On your linux host computer, download the x86 and arc ZJS binaries here:
 
 https://github.com/01org/zephyr.js/releases/tag/v0.3
+
+If you prefer to build your own binaries and try out the latest and greatest, you'll find all that information here: 
+
+https://github.com/01org/zephyr.js#getting-started
 
 If you are using Linux on your host system, you'll also need to add a rules file to allow you to flash the images to your device. See the Zephyr Project page for information on create_dfu_udev_rule script.
 
