@@ -11,11 +11,10 @@ https://github.com/01org/zephyr.js/releases/tag/v0.3
 
 ### Flashing the images to the board
 Once you have the images, plug in your Ardunino 101.  Then use the following commands to flash the images to your board.  Note: you need to press the 'MASTER RESET' button on the Arduino 101 before calling these commands.  You will have a roughly 5 second window where the board will allow you to write to it. If you get an error from dfu-util saying it can’t find a device to flash, press the reset button and try calling dfu-util again.
-
-`$ dfu-util -a x86_app -D zjs-0.3-ide-prebuilt-arduino101-x86.bin`
-
-`$ dfu-util -a sensor_core -D zjs-0.3-ide-prebuilt-arduino101-arc.bin`
-
+```bash
+$ dfu-util -a x86_app -D zjs-0.3-ide-prebuilt-arduino101-x86.bin
+$ dfu-util -a sensor_core -D zjs-0.3-ide-prebuilt-arduino101-arc.bin
+```
 If you prefer to build your own binaries and try out the latest and greatest, you'll find all the information on how to do that here: 
 
 https://github.com/01org/zephyr.js#getting-started
@@ -26,8 +25,9 @@ If you are using Linux on your host system, you'll also need to add a rules file
 https://www.zephyrproject.org/doc/boards/x86/arduino_101/doc/board.html#required-hardware-and-software
 
 Also make sure your user is a member of the plugdev group:
-       $ sudo adduser `whoami` plugdev
-
+```bash
+$ sudo adduser `whoami` plugdev
+```
 Windows users may need to download additional USB drivers to allow their Arduino 101 connect to the IDE.
 
 ## Launch the Web IDE for ZJS
@@ -38,6 +38,73 @@ Find the 'Connect' button near the center top of the page and click it.  You sho
 '$ sudo killall ModemManager'
 
 ## Example code
+To run code, paste it into the IDE editor and click 'Run'.  You'll see some info pop up on the console, it should look like this:
+```bash
+set transfer ihex
+ihex
+stop
+load
+Saved file 'temp.dat'
+run temp.dat
+set transfer raw
+raw
+```
+
 Here is the code used in the video tutorial.  You can find more samples here:
 https://github.com/01org/zephyr.js/tree/master/samples
 
+```javascript
+var aio = require("aio");
+var pins = require("arduino101_pins");
+
+var temp = aio.open({ device: 0, pin: pins.A0 });
+var gpio = require("gpio");
+var pwm = require("pwm");
+
+var redLED = pwm.open({channel: pins.IO3, period: 1, pulseWidth: 0});
+var greenLED = pwm.open({channel: pins.IO5, period: 1, pulseWidth: 0});
+var blueLED = pwm.open({channel: pins.IO6, period: 1, pulseWidth: 0});
+
+var button = gpio.open({pin: pins.IO4, direction: 'in', edge: 'rising'});
+var buzzer = gpio.open({pin: pins.IO2});
+var laser = gpio.open({pin: pins.IO8});
+
+function getTemp() {
+    var rawValue = temp.read();
+    if (rawValue == 0) {
+        console.log("temp: invalid temperature value");
+        return;
+    }
+    var voltage = (rawValue / 4096.0) * 3.3;
+    var celsius = (voltage - 0.5) * 100 + 0.5;
+    celsius = celsius | 0;
+    return celsius;
+}
+
+function setColor(colorRGB, timeout) {
+    redLED.setMilliseconds(1, colorRGB.red/255);
+    greenLED.setMilliseconds(1, colorRGB.green/255);
+    blueLED.setMilliseconds(1, colorRGB.blue/255);
+    if (timeout !== undefined)
+        setTimeout(function() {setColor({red:0, green:0, blue:0});},timeout);
+}
+
+function blink(led, period, pulseWidth, timeout) {
+    led.setMilliseconds(period, pulseWidth);
+    if (timeout !== undefined)
+        setTimeout(function() {led.setMilliseconds(1, 0);},timeout);
+}
+
+function setHigh(device, timeout) {
+    device.write(true);
+    if (timeout !== undefined)
+        setTimeout(function(){device.write(false);}, timeout);
+}
+
+button.onchange = function() {
+    setHigh(buzzer,1000);
+    blink(blueLED,200,100,1000);
+    setTimeout(function() {setHigh(laser,1000);  
+                           blink(redLED,100,90,1000);}, 1000);
+    setTimeout(function(){setColor({red:0, green:255, blue:0}, 1000)}, 2000);}
+```
