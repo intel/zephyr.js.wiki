@@ -116,4 +116,5 @@ button.onchange = function() {
 ## Sensors kit
 
 The sensors used in this demo came from this kit:
+
 https://www.amazon.com/Elegoo-Upgraded-Modules-Tutorial-Arduino/dp/B01MG49ZQ5/ref=sr_1_2?ie=UTF8&qid=1495222433&sr=8-2&keywords=elegoo+37+sensor+kit
