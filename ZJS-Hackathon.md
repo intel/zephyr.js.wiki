@@ -32,7 +32,7 @@ Read the A101's accelerometer values and turn on an alert LED for 5s or Buzzer f
 
 #### 4. BLE + Buttons
 
-If you have a BLE-capable Android phone, download an app such as nRF Connect that can talk to BLE devices. (iPhone users: show us how it's done, big spenders!)
+If you have a BLE-capable Android phone or an iPhone, download an app such as nRF Connect that can talk to BLE devices.
 
 Create an application that reports button status over a BLE connection. You can start with reading, then try updating via notifications.
 
