@@ -108,3 +108,12 @@ button.onchange = function() {
                            blink(redLED,100,90,1000);}, 1000);
     setTimeout(function(){setColor({red:0, green:255, blue:0}, 1000)}, 2000);}
 ```
+
+## Wiring diagram
+
+![Wiring diagram](https://github.com/brianjjones/zephyr.js-1/blob/demo_wiki/wikidocs/Demo_A101.png)
+
+## Sensors kit
+
+The sensors used in this demo came from this kit:
+https://www.amazon.com/Elegoo-Upgraded-Modules-Tutorial-Arduino/dp/B01MG49ZQ5/ref=sr_1_2?ie=UTF8&qid=1495222433&sr=8-2&keywords=elegoo+37+sensor+kit
