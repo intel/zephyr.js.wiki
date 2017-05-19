@@ -18,9 +18,8 @@ $ dfu-util -a sensor_core -D zjs-0.3-ide-prebuilt-arduino101-arc.bin
 If you prefer to build your own binaries and try out the latest and greatest, you'll find all the information on how to do that here: 
 
 https://github.com/01org/zephyr.js#getting-started
-https://github.com/01org/zephyr.js/blob/master/docs/ashell.md
 
-### Adding a rules file (Linux only)
+### Adding rules files (Linux only)
 If you are using Linux on your host system, you'll also need to add a rules file to allow you to flash the images to your device. See the Zephyr Project page for information on the create_dfu_udev_rule script.
 
 https://www.zephyrproject.org/doc/boards/x86/arduino_101/doc/board.html#required-hardware-and-software
@@ -29,29 +28,27 @@ Also make sure your user is a member of the plugdev group:
 ```bash
 $ sudo adduser `whoami` plugdev
 ```
-Windows users may need to download additional USB drivers to allow their Arduino 101 connect to the IDE.
+
+Linux users will also need to add rules to prevent ModemManager from grabbing the device:
+
+https://github.com/01org/zephyr.js/blob/master/docs/ashell.md#connect
+
+### Windows
+Windows users may need to download additional USB drivers to allow their Arduino 101 connect to the IDE. See the ashell docs for more info about Windows:
+
+https://github.com/01org/zephyr.js/blob/master/docs/ashell.md
 
 ## Launch the Web IDE for ZJS
 Now that your board contains the images, you can go to the Web IDE.  Currently, only Chrome version 57 or higher is supported.  To get there, press the reset button or unplug / replug the USB cable to reboot the Arduino 101. Once it boots, you'll see a popup telling you "WebUSB detected".  Clicking the popup will take you to the IDE website.  If you don't see the popup, you can try going to the site manually https://01org.github.io/zephyrjs-ide
 
 ### Connect to the IDE
-Find the 'Connect' button near the center top of the page and click it.  You should see a popup with a device named "WebUSB - paired"; select it and click connect.  You should see text show up on the console portion of the IDE.  If you don't, it didn't connect properly.  If you are on Linux, this is likely because ModemManager is currently running.  You will need to call the following command and try again:
+Find the 'Connect' button near the center top of the page and click it.  You should see a popup with a device named "WebUSB - paired"; select it and click connect.  You should see the help dialog print on the console portion of the IDE.  If you don't, it didn't connect properly.  Try rebooting the board, refresh the website, and try again.  If you are on Linux, this is likely because ModemManager is currently running.  You will need to call the following command and try again:
 ```bash
 $ sudo killall ModemManager
 ```
 
 ## Example code
-To run code, paste it into the IDE editor and click 'Run'.  You'll see some info pop up on the console. It should look like this:
-```bash
-set transfer ihex
-ihex
-stop
-load
-Saved file 'temp.dat'
-run temp.dat
-set transfer raw
-raw
-```
+To run code, paste it into the IDE editor and click 'Run'.  You'll see any console.log messages or errors in the console portion of the IDE.
 
 Here is the code used in the video tutorial.  You can find more samples here:
 https://github.com/01org/zephyr.js/tree/master/samples
