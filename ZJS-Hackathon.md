@@ -1,4 +1,4 @@
-### Welcome to the ZJS Hackathon (May 2017)! ###
+## Welcome to the ZJS Hackathon (May 2017)! ##
 
 We suggest you begin by working through one or more of the following exercises. See below for resources that can help you.
 
@@ -40,3 +40,8 @@ Looking at a sample like [WebBluetoothGroveLcdDemo](https://github.com/01org/zep
 
 ### Resources ###
 
+See the Examples button on the left side of the WebIDE.
+
+[ZJS API Documentation](https://github.com/01org/zephyr.js/blob/master/docs/API.md)
+
+[ZJS Sample Applications](https://github.com/01org/zephyr.js/tree/master/samples)
