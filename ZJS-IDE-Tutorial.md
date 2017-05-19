@@ -18,6 +18,7 @@ $ dfu-util -a sensor_core -D zjs-0.3-ide-prebuilt-arduino101-arc.bin
 If you prefer to build your own binaries and try out the latest and greatest, you'll find all the information on how to do that here: 
 
 https://github.com/01org/zephyr.js#getting-started
+https://github.com/01org/zephyr.js/blob/master/docs/ashell.md
 
 ### Adding a rules file (Linux only)
 If you are using Linux on your host system, you'll also need to add a rules file to allow you to flash the images to your device. See the Zephyr Project page for information on the create_dfu_udev_rule script.
