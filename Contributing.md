@@ -25,9 +25,13 @@ We use some other labels such as P1/P2/P3/P4 for priority, and self-explanatory 
 
 ### Set up your fork and local codebase
 
-To submit code, you should first create your own fork of our repo. Then clone your fork to your local machine. You might also want to set up the main repo as a remote named "upstream", since that can come in handy.
+To submit code, you should first create your own fork of our repo. Then clone your fork to your local machine. You might also want to set up the main repo as a remote named "upstream", like we do, since that can come in handy.
 
-We suggest you keep your master branch as a clean mirror of the upstream master. To keep your fork up to date you would periodically do something like this:
+```bash
+$ git remote add upstream git@github.com:intel/zephyr.js.git
+```
+
+We suggest you keep your master branch as a clean mirror of the upstream master. To keep your fork up to date, you would periodically do something like this:
 
 ```bash
 $ git checkout master        # check out your local master branch
@@ -36,7 +40,7 @@ $ git merge upstream/master  # merge the latest upstream changes (should apply c
 $ git push                   # update your remote GitHub fork with the latest
 ```
 
-(I suspect there's a simpler way to do this so feel free to edit or provide feedback.)
+(There may be a simpler way to do this so feel free to edit or provide feedback.)
 
 ### Start a new change
 
@@ -89,3 +93,7 @@ We also may ask you to rebase when there are no conflicts just to ensure it work
 ### Merging
 
 Once your patch has been accepted reviewed by one or more core developers with a +1 or LGTM message, or "Approval" of a GitHub review, we will merge it. We prefer to keep our tree serialized, free of merge commits. So we either squash and merge your commits into one, or rebase them based on the latest code.
+
+If your patch does include multiple commits with nicely formatted commit messages, we'll assume you want them to be preserved in the git history and we'll use the rebase method of merging. If you have any extra "fixup" commits between them from the reviewing process, we'll probably as you to clean up your history using `git rebase -i`.
+
+If there is only one clean commit messages, perhaps with a bunch of fixup commits on top of it, we'll merge them all together with the squash method of merging.
